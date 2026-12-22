@@ -65,6 +65,35 @@ details[open] summary{margin-bottom:8px}
 footer{max-width:1240px;margin:0 auto;padding:10px 16px 40px;color:var(--sub);font-size:14px}
 @media (max-width:860px){.page.on{grid-template-columns:1fr}.page.on>*{grid-column:1/-1!important}.hero h1{font-size:1.6em}}
 
+/* 자료실 */
+.lib-head .eyebrow{font-size:.78em;font-weight:800;letter-spacing:.18em;color:var(--ac)}
+.lib-head h1{font-size:2em;margin:.2em 0 .3em}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lib-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lib-tools input{flex:1 1 280px;font:inherit;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:12px;background:#f7f7fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23777' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 14px center no-repeat}
+.lib-tools select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-size:.92em;border:1px solid var(--line);background:#f4f4f7;border-radius:99px;padding:7px 16px;cursor:pointer}
+.chips button.on{background:#0f1430;color:#fff;border-color:#0f1430}
+.lib-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--sub);font-size:.9em}
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.res{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.res .cover{background:#0f1430;color:#fff;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 22px;position:relative}
+.res .cover svg{position:absolute;left:24px;top:22px;color:#5ab0ff}
+.res .cover b{font-size:1.15em;line-height:1.35}
+.res .cover small{position:absolute;bottom:16px;font-size:.68em;letter-spacing:.12em;color:#8b93b8}
+.res .cover.has-img{padding:0}.res .cover.has-img img{width:100%;height:100%;object-fit:cover}
+.res .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px}
+.res .tags span{font-size:.75em;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#f7f7fa}
+.res .cat{font-size:.8em;color:var(--sub)}
+.res h3{font-size:1.05em;margin:0}
+.res .date{font-size:.8em;color:var(--sub);margin-top:auto}
+.res .btn{margin-top:8px;justify-content:center}
+.lib-empty{text-align:center;color:var(--sub);padding:30px}
+@media (max-width:860px){.lib-grid{grid-template-columns:1fr}}
+
 .deck{position:relative;width:100%;aspect-ratio:16/9;background:#e9e9ef;border-radius:14px;overflow:hidden;user-select:text}
 .deck:fullscreen{border-radius:0;aspect-ratio:auto;background:#111}
 .deck .stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
@@ -130,6 +159,7 @@ footer{max-width:1240px;margin:0 auto;padding:10px 16px 40px;color:var(--sub);fo
     <a href="#s4" data-p="s4">실습 4</a>
     <a href="#theory" data-p="theory">이론</a>
     <a href="#home-again" data-p="home-again">집에서 다시</a>
+    <a href="#library" data-p="library">자료실</a>
   </nav>
   <button class="bigbtn" id="bigbtn" type="button">글자 크게</button>
 </div></header>
@@ -394,6 +424,28 @@ footer{max-width:1240px;margin:0 auto;padding:10px 16px 40px;color:var(--sub);fo
     <p style="margin-top:12px"><a class="btn btn-pri" href="files/blog-automation-v2.0.zip" download="네이버블로그_자동화_v2.0.zip">⬇ 블로그 자동화 파일 다시 받기</a></p>
   </div>
 </section>
+
+<!-- 자료실 -->
+<section class="page" id="p-library">
+  <div class="card full lib-head">
+    <div class="eyebrow">RESOURCE LIBRARY</div>
+    <h1>무료 자료실</h1>
+    <p class="sub">강의와 유튜브 영상에서 소개한 자료를 모았습니다. 필요한 자료를 찾아 바로 받아 가세요.</p>
+  </div>
+  <div class="card full">
+    <div class="yt"><iframe id="ytFrame" title="네오비 AI 강의 영상" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  </div>
+  <div class="card full">
+    <div class="lib-tools">
+      <input id="libQ" type="search" placeholder="자료명, 주제로 검색" aria-label="자료 검색">
+      <label class="sub" for="libType">채널</label>
+      <select id="libType"><option value="">전체 채널</option><option>자료</option><option>웹사이트</option><option>유튜브</option><option>인스타그램</option><option>노션</option></select>
+    </div>
+    <div class="chips" id="libCats"></div>
+  </div>
+  <div class="full lib-meta"><span id="libCount"></span><span>업로드 최신순</span></div>
+  <div class="full lib-grid" id="libGrid"></div>
+</section>
 </main>
 
 <footer>© 2026 NEO-B BIZ ACADEMY · 네오비 비즈아카데미 · 자료 무단 배포 금지</footer>
@@ -418,6 +470,47 @@ function fallback(t){var x=document.createElement('textarea');x.value=t;document
 var bb=document.getElementById('bigbtn');
 try{if(localStorage.getItem('big')==='1')document.body.classList.add('big')}catch(e){}
 bb.addEventListener('click',function(){var on=document.body.classList.toggle('big');try{localStorage.setItem('big',on?'1':'0')}catch(e){}});
+</script>
+
+<script>
+// 자료실: 맨 위 영상과 자료 목록은 여기만 고치면 됩니다.
+var LIB_VIDEO='qCePhH0jSyU';
+var LIB=[
+  {t:'블로그 자동화 파일 v2.0 (12/28 특강용)',cat:'블로그 자동화',types:['자료'],attach:1,date:'2026.12.28',
+   url:'files/blog-automation-v2.0.zip',dl:'네이버블로그_자동화_v2.0.zip',desc:'압축을 풀고 1_설치.bat부터'},
+  {t:'12/28 블로그 자동화 특강 강의실',cat:'강의 자료',types:['웹사이트'],date:'2026.12.28',url:'#home',desc:'실습 1~4 · 이론 · 집에서 다시'},
+  {t:'클로드 사용법 l 코딩 몰라도 말로 앱 만들기',cat:'AI 활용',types:['유튜브'],date:'2026.12.15',
+   url:'https://www.youtube.com/watch?v=qCePhH0jSyU',yt:'qCePhH0jSyU'}
+];
+(function(){
+  var ICON='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+  var cat='', grid=document.getElementById('libGrid'), box=document.getElementById('libCats');
+  var cats=['전체'].concat(LIB.map(function(r){return r.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+  box.innerHTML=cats.map(function(c,i){return '<button type="button" class="'+(i?'':'on')+'" data-c="'+(i?c:'')+'">'+c+'</button>'}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
+    box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});draw()};
+  document.getElementById('libQ').oninput=draw;document.getElementById('libType').onchange=draw;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function draw(){
+    var q=document.getElementById('libQ').value.trim(), ty=document.getElementById('libType').value;
+    var list=LIB.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(r){
+      return (!cat||r.cat===cat)&&(!ty||r.types.indexOf(ty)>=0)&&(!q||(r.t+' '+r.cat+' '+(r.desc||'')).indexOf(q)>=0)});
+    document.getElementById('libCount').innerHTML='전체 '+LIB.length+'개 중 <b>'+list.length+'개</b> 자료';
+    grid.innerHTML=list.length?list.map(function(r){
+      var cover=r.yt?'<div class="cover has-img"><img src="https://i.ytimg.com/vi/'+r.yt+'/hqdefault.jpg" alt="" loading="lazy"></div>'
+        :'<div class="cover">'+ICON+'<b>'+esc(r.t)+'</b><small>NEO-B · FREE RESOURCE</small></div>';
+      var ext=/^https?:/.test(r.url), dl=r.dl?' download="'+esc(r.dl)+'"':'';
+      return '<article class="res">'+cover+'<div class="body"><div class="tags">'+r.types.map(function(t){return '<span>'+t+'</span>'}).join('')
+        +(r.attach?'<span>첨부 '+r.attach+'</span>':'')+'</div><div class="cat">'+esc(r.cat)+'</div><h3>'+esc(r.t)+'</h3>'
+        +(r.desc?'<p class="sub" style="margin:0;font-size:.88em">'+esc(r.desc)+'</p>':'')
+        +'<div class="date">업로드 '+r.date+'</div><a class="btn btn-pri" href="'+esc(r.url)+'"'+dl+(ext?' target="_blank" rel="noopener"':'')+'>자료 보기</a></div></article>'}).join('')
+      :'<p class="lib-empty">찾는 자료가 없습니다.</p>';
+  }
+  draw();
+  // 영상은 자료실을 열 때 불러옴(첫 화면 속도)
+  function loadVideo(){var f=document.getElementById('ytFrame');if(!f.src&&location.hash==='#library')f.src='https://www.youtube-nocookie.com/embed/'+LIB_VIDEO+'?rel=0'}
+  window.addEventListener('hashchange',loadVideo);loadVideo();
+})();
 </script>
 <script>
 function makeDeck(deck, useHash){
