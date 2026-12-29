@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>블로그 글쓰기 자동화, 이제 한 줄이면 충분합니다! | 네오비 AI 강의실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#1d1d1f;--sub:#5f5f66;--line:#d9d9e0;--bg:#f3f3f6;--card:#fff;--ac:#3c3cc8;--ac-soft:#ebebfb;--ok:#1f8a4c;--ok-soft:#e6f5ec;--warn:#b4580a;--warn-soft:#fff3e4;--red:#c8323c;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;word-break:keep-all;overflow-wrap:anywhere}
+body.big{font-size:22px}
+a{color:inherit}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em}
+p{margin:0 0 .6em}
+ul,ol{margin:0;padding-left:1.3em}
+li{margin:.25em 0}
+.hd{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.logo small{font-weight:600;color:var(--sub);font-size:13px;margin-left:6px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px;border-radius:99px}
+nav a.on{background:var(--ink);color:#fff}
+.bigbtn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+body.big .bigbtn{background:var(--ink);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:16px}
+.page{display:none}
+.page.on{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.full{grid-column:1/-1}.span2{grid-column:span 2}
+.card h2{font-size:1.35em}
+.card h3{font-size:1.1em;margin-top:.4em}
+.kicker{display:inline-block;font-size:.78em;font-weight:800;color:var(--ac);background:var(--ac-soft);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.sub{color:var(--sub)}
+.hero h1{font-size:2em;margin-bottom:.3em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.btn-pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn-big{padding:16px 24px;font-size:1.1em}
+.go{display:block;text-decoration:none;transition:border-color .15s,transform .15s}
+.go:hover{border-color:var(--ac);transform:translateY(-2px)}
+.go .num{font-size:2.2em;font-weight:900;color:var(--ac);line-height:1}
+.go .time{float:right;font-size:.8em;color:var(--sub);font-weight:700}
+.go p{margin:.4em 0 0;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:.95em}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:700;white-space:nowrap}
+tr.part td{background:var(--bg);font-weight:800}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:14px 14px 14px 60px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps b{font-size:1.05em}
+.copy{display:flex;gap:8px;align-items:stretch;margin:8px 0;flex-wrap:wrap}
+.copy code{flex:1 1 260px;background:#16161a;color:#fff;border-radius:10px;padding:12px 14px;font-family:inherit;font-size:1em;font-weight:700}
+.copy button{border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:800;padding:0 18px;cursor:pointer;min-height:46px}
+.copy button.done{background:var(--ok)}
+.tip{background:var(--ok-soft);border-radius:10px;padding:10px 14px;margin:8px 0}
+.warn{background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:8px 0}
+.warn b,.red{color:var(--red)}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;margin:10px 0}
+summary{cursor:pointer;font-weight:800}
+details[open] summary{margin-bottom:8px}
+.check li{list-style:none;margin-left:-1.3em}
+.check li::before{content:"☐ ";font-weight:900}
+.src{font-size:.8em;color:var(--sub);margin-top:8px}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{max-width:1240px;margin:0 auto;padding:10px 16px 40px;color:var(--sub);font-size:14px}
+@media (max-width:860px){.page.on{grid-template-columns:1fr}.page.on>*{grid-column:1/-1!important}.hero h1{font-size:1.6em}}
+
+/* 자료실 */
+.lib-head .eyebrow{font-size:.78em;font-weight:800;letter-spacing:.18em;color:var(--ac)}
+.lib-head h1{font-size:2em;margin:.2em 0 .3em}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lib-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lib-tools input{flex:1 1 280px;font:inherit;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:12px;background:#f7f7fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23777' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 14px center no-repeat}
+.lib-tools select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-size:.92em;border:1px solid var(--line);background:#f4f4f7;border-radius:99px;padding:7px 16px;cursor:pointer}
+.chips button.on{background:#0f1430;color:#fff;border-color:#0f1430}
+.lib-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--sub);font-size:.9em}
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.res{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.res .cover{background:#0f1430;color:#fff;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 22px;position:relative}
+.res .cover svg{position:absolute;left:24px;top:22px;color:#5ab0ff}
+.res .cover b{font-size:1.15em;line-height:1.35}
+.res .cover small{position:absolute;bottom:16px;font-size:.68em;letter-spacing:.12em;color:#8b93b8}
+.res .cover.has-img{padding:0}.res .cover.has-img img{width:100%;height:100%;object-fit:cover}
+.res .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px}
+.res .tags span{font-size:.75em;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#f7f7fa}
+.res .cat{font-size:.8em;color:var(--sub)}
+.res h3{font-size:1.05em;margin:0}
+.res .date{font-size:.8em;color:var(--sub);margin-top:auto}
+.res .btn{margin-top:8px;justify-content:center}
+.lib-empty{text-align:center;color:var(--sub);padding:30px}
+@media (max-width:860px){.lib-grid{grid-template-columns:1fr}}
+
+/* 디자인 12/22 */
+:root{--ink:#16131f;--sub:#6b6578;--line:#e7e3ef;--bg:#f6f5fa;--ac:#7B5BC4;--ac-ink:#6646AE;--ac-soft:#F4F1FB;--deep:#1d1533;--r:20px}
+body{font-family:"Pretendard Variable","Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.01em}
+.hd{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:26px;width:auto;display:block}
+.logo span{font-size:14px;font-weight:700;color:var(--ac-ink);background:var(--ac-soft);border-radius:99px;padding:3px 10px}
+nav a{color:#3d3850}
+nav a:hover{background:var(--ac-soft)}
+nav a.on{background:var(--ac);color:#fff}
+.bigbtn{border-color:var(--line);color:var(--ac-ink)}
+body.big .bigbtn{background:var(--ac);border-color:var(--ac)}
+main{padding:20px}
+.page.on{gap:18px}
+.card{border-color:var(--line);border-radius:var(--r);padding:26px;box-shadow:0 1px 2px rgba(29,21,51,.04),0 8px 24px rgba(29,21,51,.04)}
+.kicker{color:var(--ac-ink);background:var(--ac-soft)}
+.btn{border-radius:12px}
+.btn-pri{background:var(--ac);border-color:var(--ac)}
+.btn-pri:hover{background:var(--ac-ink)}
+.hero-dark{background:radial-gradient(120% 140% at 100% 0%,#4b2f8f 0%,#2a1b52 40%,var(--deep) 75%);border:0;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px 40px 36px;min-height:300px}
+.hero-dark .kicker{background:rgba(255,255,255,.12);color:#e6dcff}
+.hero-dark h1{font-size:2.3em;letter-spacing:-.03em}
+.hero-dark .sub{color:#cfc6e6}
+.hero-dark .btn-pri{background:#fff;color:var(--deep);border-color:#fff}
+.hero-dark .btn-pri:hover{background:#efe9ff}
+.go{position:relative;overflow:hidden}
+.go .num{font-size:1.1em;width:46px;height:46px;border-radius:14px;background:var(--ac-soft);color:var(--ac-ink);display:grid;place-items:center;margin-bottom:12px}
+.go:hover{border-color:var(--ac);box-shadow:0 12px 30px rgba(123,91,196,.15)}
+tr.part td{background:var(--ac-soft);color:var(--ac-ink)}
+.steps>li{border-color:var(--line);border-radius:16px}
+.steps>li::before{background:var(--ac)}
+.copy code{background:#1d1533}
+.copy button{background:var(--ac)}
+details{border-radius:16px}
+.tip{background:#eef7f2}
+/* 자료실 */
+.lib-head{background:linear-gradient(135deg,var(--ac-soft),#fff 70%)}
+.lib-head .eyebrow{color:var(--ac-ink)}
+.yt{background:var(--deep)}
+.yt-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;background:radial-gradient(90% 120% at 50% 0%,#4b2f8f,var(--deep) 70%)}
+.yt-ph b{font-size:1.6em}
+.yt-ph span{color:#cfc6e6}
+.yt-ph .yt-play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:24px;color:#fff;margin-bottom:6px}
+.chips button.on{background:var(--ac);border-color:var(--ac)}
+.lib-tools input:focus,.lib-tools select:focus{outline:2px solid var(--ac);outline-offset:1px}
+.res{border-radius:18px;transition:box-shadow .15s,transform .15s}
+.res:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(29,21,51,.10)}
+.res .cover{aspect-ratio:16/9;background:radial-gradient(120% 120% at 100% 0%,#3b2672,var(--deep) 70%)}
+.res .cover svg{color:#c9b6ff}
+.res .cover.has-img img{position:absolute;inset:0}
+.res .body{min-height:190px}
+.res h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.hero-dark>*{align-self:flex-start}
+.yt{max-width:960px;margin:0 auto}
+
+
+/* 자료실 영상 목록 */
+.vid-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}
+.vid-title h2{margin:0}
+.vid-search input{width:100%;max-width:460px;font:inherit;padding:12px 18px 12px 44px;border:1px solid var(--line);border-radius:99px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23777' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 16px center no-repeat}
+.vid-search input:focus{outline:2px solid var(--ac);outline-offset:1px}
+.vid-row{display:flex;gap:14px;align-items:flex-start;margin-top:14px}
+.vid-lab{flex:0 0 40px;font-size:.85em;font-weight:800;color:var(--sub);padding-top:8px}
+.vid-row .chips{margin-top:0}
+.chips button i{font-style:normal;font-weight:500;opacity:.7;margin-left:4px}
+.chips button{font-weight:700}
+.vid-count{margin:18px 0 0;color:var(--sub)}.vid-count b{color:var(--ink)}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.vid-grid a{text-decoration:none;color:inherit}
+.vid-grid .th{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--deep)}
+.vid-grid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-grid h3{font-size:1em;margin:8px 0 2px}
+.vid-empty{grid-column:1/-1;text-align:center;color:var(--sub);background:var(--ac-soft);border-radius:14px;padding:34px 16px}
+.lib-sec h2{margin:8px 0 0}
+@media (max-width:860px){.vid-grid{grid-template-columns:1fr}.vid-row{flex-direction:column;gap:6px}.vid-lab{padding-top:0}}
+
+/* 색 A 12/22: 네오비 레드 + 차콜 */
+:root{--ac:#D9000D;--ac-ink:#B0000B;--ac-soft:#FDECEC;--deep:#1C1A1E;--line:#e6e6ea;--bg:#f6f6f7;--sub:#66666e}
+.logo img{height:34px}
+.hero-dark{background:radial-gradient(120% 140% at 100% 0%,#5a1418 0%,#2a1d20 45%,#1C1A1E 80%)}
+.hero-dark .kicker{color:#ffb3b7}
+.hero-dark .btn-pri:hover{background:#fff0f0}
+.res .cover{background:radial-gradient(120% 120% at 100% 0%,#5a1418,#1C1A1E 75%)}
+.res .cover svg{color:#ffb3b7}
+.copy code{background:#1C1A1E}
+.go:hover{box-shadow:0 12px 30px rgba(0,0,0,.10)}
+.lib-head{background:linear-gradient(135deg,#FDECEC,#fff 70%)}
+
+/* 스크롤형 12/24 */
+.hd-in{max-width:1080px}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;flex-shrink:0}
+main{max-width:1080px}
+#lecture{display:none}#lecture.on{display:block}
+#p-lectures{display:none}#p-lectures.on{display:grid;gap:18px}body:not(.in-lec) nav .lec{display:none}
+#p-library{display:none}#p-library.on{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.sec{scroll-margin-top:150px;margin:0 0 22px}
+#top{scroll-margin-top:90px}
+.sec>.card{margin:0}
+.sec-h{display:flex;align-items:center;gap:12px;margin:34px 0 12px}
+.sec-h .no{flex:0 0 auto;font-size:.8em;font-weight:900;color:#fff;background:var(--ac);border-radius:99px;padding:4px 14px}
+.sec-h h2{margin:0;font-size:1.5em}
+.hero-dark{min-height:260px}
+.hero-dark h1{font-size:2.4em}
+.tch{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center}
+.tch .av{width:96px;height:96px;border-radius:50%;background:var(--ac-soft);color:var(--ac);display:grid;place-items:center;font-size:2.2em;font-weight:900}
+.tch h3{font-size:1.4em;margin:0 0 6px}
+.tch ul{margin:0}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;counter-reset:f}
+.flow li{margin:0}
+.flow a{display:flex;flex-direction:column;gap:4px;height:100%;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:14px 12px;background:#fff;transition:border-color .15s}
+.flow a:hover{border-color:var(--ac)}
+.flow li{counter-increment:f}
+.flow a::before{content:counter(f);font-size:.8em;font-weight:900;color:var(--ac)}
+.flow b{font-size:1em}
+.flow span{font-size:.82em;color:var(--sub)}
+.flow .hl a{background:var(--ac-soft);border-color:#F6D7D8}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rule{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.rule b{display:block;font-size:1.05em;margin-bottom:4px}
+.rule p{margin:0;color:var(--sub);font-size:.95em}
+.rule.key{border-color:#F6D7D8;background:#FFF7F7}
+.rule.key b{color:var(--ac-ink)}
+.prep{margin-top:14px}
+.th-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.slides{display:grid;gap:16px}
+.slv{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.slv>.sl{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+#theorySlides:fullscreen{background:#111;display:grid;place-items:center;overflow:hidden}
+#theorySlides:fullscreen .slv{display:none}
+#theorySlides:fullscreen .slv.cur{display:block;width:min(100vw,calc(100vh*16/9));border:0;border-radius:0;cursor:default}
+.fs-cnt{display:none}
+#theorySlides:fullscreen .fs-cnt{display:block;position:fixed;right:18px;bottom:12px;color:#bbb;font-weight:800;font-size:15px}
+.again-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.again-grid>.full{grid-column:1/-1}.again-grid>.span2{grid-column:auto}.again-grid>.card{margin:0}
+.closing{text-align:center;padding:40px 20px}
+.closing h2{font-size:1.8em}
+/* 자료실 카드 표지 밝게 12/24 */
+.res .cover{background:linear-gradient(135deg,#FFF0F0 0%,#FFF8F6 55%,#FFFFFF 100%);color:var(--ink);border-bottom:1px solid #F6D7D8}
+.res .cover svg{color:var(--ac)}
+.res .cover small{color:#b98b8e}
+@media (max-width:860px){
+  .flow{grid-template-columns:1fr 1fr}
+  .rules{grid-template-columns:1fr}
+  .tch{grid-template-columns:1fr}
+  .again-grid{grid-template-columns:1fr}
+  .hero-dark{padding:28px 22px}.hero-dark h1{font-size:1.7em}
+  #p-library.on{grid-template-columns:1fr}#p-library.on>*{grid-column:1/-1!important}
+  .bigbtn{display:none}
+  .hd-in{padding:8px 16px;gap:4px}
+  nav{width:100%}
+  nav a{padding:6px 10px;font-size:14px}
+  .sec{scroll-margin-top:170px}
+  main{padding:16px}
+}
+
+/* 12/24 빈 PC 테스트 영상 캡처 */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 4px}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+.shots figcaption{font-size:.85em;color:var(--sub);margin-top:4px;line-height:1.4}
+.shots .ng img{outline:3px solid #D9000D;outline-offset:-3px}
+.shots .ng figcaption{color:#D9000D;font-weight:700}
+
+/* 이론 슬라이드 */
+.slv .sl{position:absolute;inset:0;background:#fff;padding:90px 110px 80px;display:none;flex-direction:column;justify-content:center;gap:10px;font-size:34px;line-height:1.5;color:#1d1d1f}
+.slv .sl.on{display:flex}
+.slv .sl .tag{position:absolute;left:110px;top:44px;font-size:22px;font-weight:800;color:#D9000D;background:#FDECEC;border-radius:99px;padding:4px 16px}
+.slv .sl .pg{position:absolute;right:56px;bottom:34px;font-size:20px;color:#9a9aa3}
+.slv .sl .brand{position:absolute;left:110px;bottom:34px;font-size:20px;color:#9a9aa3}
+.slv .sl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:#D9000D}
+.slv .sl h1{font-size:84px;line-height:1.2;margin:0 0 20px;letter-spacing:-1px}
+.slv .sl h2{font-size:56px;line-height:1.25;margin:0 0 26px;letter-spacing:-.5px}
+.slv .sl.cover,.slv .sl.part{background:#1C1A1E;color:#fff;justify-content:center}
+.slv .sl.cover::before,.slv .sl.part::before{background:#FF8A90}
+.slv .sl.cover .tag,.slv .sl.part .tag{color:#fff;background:rgba(255,255,255,.15)}
+.slv .sl.part h1{font-size:110px}
+.s-kicker{font-size:26px;font-weight:700;opacity:.8;margin:0 0 18px}
+.s-lead{font-size:38px;opacity:.85;margin:0}
+.s-sub{font-size:.8em;color:#6a6a72}
+.s-ac{color:#D9000D}.s-red{color:#c8323c}
+.s-big{font-size:46px;font-weight:800;margin:10px 0}
+.s-huge{font-size:150px;font-weight:900;color:#D9000D;line-height:1;margin:0}
+.s-quote{font-size:38px;border-left:8px solid #D9000D;padding:10px 0 10px 30px;margin:10px 0}
+.s-note{font-size:28px;background:#eef6f0;border-radius:14px;padding:14px 22px;margin:16px 0 0}
+.s-warn{background:#fff3e4}
+.s-list{margin:0;padding-left:1.1em}.s-list li{margin:8px 0}
+.s-steps{margin:0;padding:0;list-style:none;counter-reset:st}
+.s-steps li{counter-increment:st;position:relative;padding-left:76px;margin:16px 0;min-height:56px}
+.s-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:56px;height:56px;border-radius:50%;background:#D9000D;color:#fff;font-weight:900;display:grid;place-items:center}
+.s-btn{display:inline-block;margin-left:12px;background:#D9000D;color:#fff;border-radius:12px;padding:6px 20px;text-decoration:none;font-weight:800;font-size:28px}
+.slv .copy{display:flex;gap:12px;margin:10px 0 0}
+.slv .copy code{flex:1;background:#16161a;color:#fff;border-radius:12px;padding:10px 20px;font-family:inherit;font-weight:700;font-size:32px}
+.slv .copy button{border:0;border-radius:12px;background:#D9000D;color:#fff;font:inherit;font-size:26px;font-weight:800;padding:0 26px;cursor:pointer}
+.slv .copy button.done{background:#1f8a4c}
+.s-cols2,.s-cols3{display:grid;gap:30px}.s-cols2{grid-template-columns:1fr 1fr}.s-cols3{grid-template-columns:1fr 1fr 1fr}
+.s-tight .s-list li{margin:4px 0}
+.s-box{background:#f4f4f8;border-radius:18px;padding:28px 32px}.s-box b{font-size:38px;display:block;margin-bottom:8px}.s-box p{margin:0;font-size:30px}
+.s-box-ac{background:#FDECEC;outline:4px solid #D9000D}
+.s-table{border-collapse:collapse;width:100%}.s-table td{border-bottom:2px solid #e1e1e8;padding:12px 10px}.s-table td:first-child{font-weight:800;width:42%}
+.s-money td:last-child{text-align:right;font-weight:900;color:#c8323c}
+.s-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:10px 0 30px}
+.s-flow div{border-radius:16px;padding:20px 14px;text-align:center;font-weight:800;font-size:28px}
+.s-flow i{display:block;font-style:normal;font-size:20px;opacity:.8;margin-bottom:6px}
+.f-me{background:#fde7d2}.f-cl{background:#dbe7ff}.f-pg{background:#dcf3e3}
+.s-src{position:absolute;left:110px;bottom:70px;font-size:19px;color:#8a8a92;margin:0}
+.slv .sl.img{flex-direction:row;align-items:center;gap:50px}
+.slv .sl.img>div{flex:1}
+.slv .sl.img>img{width:520px;height:720px;object-fit:cover;object-position:top;border-radius:16px;border:2px solid #e1e1e8;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.slv .sl{display:flex}
+
+body.big{font-size:28px}body.big .rules.big b{font-size:1.02em;white-space:nowrap}body.big .rules.big .rule{padding:26px 8px}body.big .steps>li:not(.st){padding-left:74px}body.big .steps>li:not(.st)::before{width:46px;height:46px;line-height:1}body.big .prep li{font-size:.86em}body.big .sec-h h2{font-size:1.35em}body.big .copy button{white-space:nowrap}
+.addr{container-type:inline-size}
+/* 12/25 개편 */
+.rules.big b{font-size:1.35em;line-height:1.45;margin:0}.rules.big .rule{display:grid;place-items:center;text-align:center;padding:30px 14px}
+.addr{text-align:center;padding:38px 20px}.addr p{font-size:1.4em;font-weight:700;margin:0 0 12px}.addr a{display:block;white-space:nowrap;font-size:min(8.6cqw,110px);font-weight:900;color:var(--ac);text-decoration:none;letter-spacing:-.01em;line-height:1.2}
+.s-search{display:grid;grid-template-columns:1fr 470px;gap:50px;align-items:center}.s-search figure{margin:0}.slv .s-search img{width:100%;display:block;border:2px solid #e1e1e8;border-radius:18px}.s-search figcaption{font-size:22px;color:#6b6b73;margin-top:8px;text-align:center}.slv .s-search table{font-size:29px}.s-search .s-year td:first-child{width:22%;white-space:nowrap}
+.s-case figcaption span{display:block;border-top:2px dashed #eebcbc;margin-top:12px;padding-top:10px;font-weight:700;font-size:25px}.s-case figcaption strong{display:block;font-size:36px;color:#D9000D}
+
+.flow{grid-template-columns:repeat(5,1fr)}.flow a{align-items:center;text-align:center;padding:20px 10px}.flow b{font-size:1.15em}.clock{margin-left:auto;font-weight:700;color:var(--sub);font-size:.9em}
+.r{display:grid;grid-template-columns:76px 1fr;gap:10px;margin:7px 0;align-items:start}.r i{font-style:normal;font-size:.82em;font-weight:800;color:var(--sub);padding-top:3px}
+.r.ok{background:var(--ok-soft);border-radius:10px;padding:8px 12px;margin:10px 0 0}.r.ok i{color:var(--ok)}
+.shots{grid-template-columns:repeat(auto-fit,minmax(220px,360px))}
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ws .w{grid-column:1/-1}.ws label{font-weight:700;font-size:.92em}.ws input,.ws textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ws input:focus,.ws textarea:focus{outline:2px solid var(--ac);outline-offset:1px}#wait{scroll-margin-top:110px}
+.s-table tr.hot td{background:#FDECEC}.s-year td:first-child{width:20%}.s-who td:first-child{width:40%}.s-pick td:first-child{width:25%!important}.s-pick td{padding:26px 10px}
+.slv .sl.img>img{object-fit:contain;background:#fff}
+.slv .s-box b.in{display:inline;font-size:inherit;margin:0}.slv .s-flow3{grid-template-columns:repeat(3,1fr);gap:26px}.slv .s-flow3 div{font-size:36px;padding:34px 18px}.slv .s-flow3 i{font-size:26px}
+.s-write td:first-child{width:18%!important}.s-write i{font-style:normal;color:#6b6b73;font-size:.84em}
+.s-table tr.th td{color:#8a8a92;font-size:.72em;font-weight:700;padding:4px 10px}.s-key td:first-child{width:62%!important}.s-key b{color:#D9000D}
+.slv .s-law{font-size:30px}.s-law td{padding:10px!important}.s-law td:first-child{width:82%!important;font-weight:500!important}.s-law td:last-child{text-align:right;font-weight:800;color:#D9000D;white-space:nowrap}.s-law b{font-weight:800}.s-law tr.th td{color:#8a8a92!important}
+.hand{background:#FFF3D6;border-radius:14px;padding:14px 20px;font-size:1.15em;margin:0 0 16px;text-align:center}
+.st .tt1{font-size:1.2em}.st-t p{margin:8px 0}.st .btn{margin:8px 0}.st figure{margin:12px 0 0;max-width:560px}.st figure img{width:100%;max-height:400px;object-fit:contain;object-position:left top;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}.st figcaption{font-size:.8em;color:var(--sub);margin-top:4px}
+.slv .s-why{gap:24px}.slv .s-why .s-box{padding:26px 30px}.slv .s-tool .todo{margin-top:16px;padding-top:14px;border-top:2px dashed #d5d5dd;color:#55555c;font-size:28px}
+.s-case figure{margin:0;border:2px solid #e1e1e8;border-radius:18px;overflow:hidden;background:#fff}.slv .s-case img{width:100%;height:270px;object-fit:contain;display:block;background:#fff}.s-case figcaption{background:#FDECEC;padding:16px 20px;font-size:27px;line-height:1.4}.s-case figcaption b{display:block;font-size:34px;color:#D9000D}
+.post{border:2px solid #e1e1e8;border-radius:22px;padding:24px 28px;background:#fff}.post u{text-decoration:none;font-size:22px;font-weight:800;color:#8a8a92}.post p{margin:14px 0 18px;font-size:32px;min-height:96px}.post mark{background:#FFE3E3;color:#D9000D;font-weight:800;padding:0 6px;border-radius:6px}.post em{display:block;font-style:normal;font-size:26px;color:#55555c;border-top:2px dashed #e1e1e8;padding-top:14px}.post strong{display:block;font-size:27px;margin-top:6px}
+@media (max-width:860px){.flow{grid-template-columns:1fr 1fr}.ws{grid-template-columns:1fr}.r{grid-template-columns:62px 1fr}}
+
+/* 한 화면에 한 장씩 (수강생 화면) */
+@media screen{
+html{scroll-snap-type:y proximity;scroll-padding-top:var(--hd,64px)}main{padding-top:0}
+.scr{min-height:calc(100vh - var(--hd,64px));display:flex;flex-direction:column;justify-content:center;padding:18px 0;scroll-snap-align:start}
+.scr>.sec{margin:0}.scr>.sec-h,.grp>.sec-h{margin-top:0}.grp{padding-top:18px;scroll-snap-align:start}
+#top{padding:0;margin-inline:calc(50% - var(--vw,100vw)/2)}#top>.sec{flex:1;display:flex}#top .hero-dark{flex:1;border-radius:0;padding:6vh 7vw;margin:0}
+#top .hero-dark h1{font-size:clamp(32px,6.6vw,118px);line-height:1.22;margin:.35em 0 .4em}#top .hero-dark .sub{font-size:clamp(18px,2.1vw,38px)}#top .hero-dark .kicker{font-size:clamp(14px,1.3vw,24px)}
+.slv{scroll-snap-align:center}
+}
+@media screen and (min-width:861px){
+#teacher,#flow,#addr{font-size:1.25em}#teacher .card{padding:56px 48px}#teacher .av{width:170px;height:170px}#teacher .tch{gap:18px 48px}#teacher li{margin:6px 0}#flow .flow a{padding:56px 10px}#addr .card{padding:90px 30px}
+.steps>li.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:34px;align-items:center;min-height:calc(100vh - var(--hd,64px) - 24px);padding:26px 30px;scroll-snap-align:start;scroll-margin-top:12px;margin:0 0 24px}
+.steps>li.st:first-child{min-height:calc(100vh - var(--hd,64px) - 210px);scroll-snap-align:none}
+.steps>li.st::before{display:none}.st .tt1{display:block;font-size:1.55em!important;line-height:1.35}.st .tt1::before{content:counter(s);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--ac);color:#fff;font-weight:900;font-size:.85em;margin-bottom:.4em}
+.st-t p{font-size:1.1em}.st figure{margin:0;max-width:none}.st figure img{max-height:calc(100vh - var(--hd,64px) - 130px);object-position:center}
+}
+#install,#s1{margin-inline:calc(50% - min(var(--vw,100vw),1480px)/2)}
+#install .steps>li.st,#s1 .steps>li.st{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+#bye{padding:0;margin-inline:calc(50% - var(--vw,100vw)/2)}
+#bye>.sec{flex:1;display:flex}
+#bye .hero-dark{flex:1;border-radius:0;padding:6vh 7vw;margin:0;align-items:center;text-align:center}
+#bye .hero-dark>*{align-self:center}
+#bye .hero-dark h1{font-size:clamp(40px,7.5vw,140px);white-space:nowrap;line-height:1.22;margin:.3em 0 .2em}
+#bye .hero-dark .kicker{font-size:clamp(14px,1.3vw,24px)}
+</style></head>
+<body>
+<header class="hd"><div class="hd-in">
+  <a class="logo" href="#lectures"><img src="img/neob_logo.png" alt="네오비 비즈 아카데미"><span>AI 강의실</span></a>
+  <nav id="nav"><a href="#lectures" data-s="lectures">강의자료</a><a href="#library" data-s="library">자료실</a></nav>
+  <button class="bigbtn" id="bigbtn" type="button">글자 크게</button>
+</div></header>
+
+<script>
+(function(){var h=document.querySelector('.hd');function f(){document.documentElement.style.setProperty('--hd',h.offsetHeight+'px');document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px')}f();var o=new ResizeObserver(f);o.observe(h);o.observe(document.documentElement);addEventListener('load',f)})();
+</script>
+<main>
+<div id="lecture">
+<div class="grp" id="theory"><div class="sec-h"><span class="no">이야기</span><h2>블로그 안 쓰는 이유, 정말 시간이 없어서일까요?</h2><span class="clock"></span></div>
+<section class="sec"><div class="card"><div class="th-bar"><p class="sub" style="margin:0">슬라이드를 누르면 크게 볼 수 있습니다.</p><button class="btn btn-pri" id="fsBtn" type="button">⛶ 발표 화면으로 보기 (F)</button></div>
+<div class="slides" id="theorySlides">
+<div class="slv"><section class="sl part"><span class="tag">이야기</span><h1>블로그 안 쓰는 이유,<br>정말 시간이 없어서일까요?</h1><span class="brand">네오비 AI 강의실</span><span class="pg">1</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">1 왜 안 쓰게 될까</span><h2>내 블로그 마지막 글, 언제 쓰셨나요?</h2><div class="s-cols3"><div class="s-box"><b>이번 주</b><p>대단하십니다<br>비결을 나눠 주세요</p></div><div class="s-box"><b>올해 안</b><p>쓰다 말다 하셨다면<br>여기입니다</p></div><div class="s-box s-box-ac"><b>기억이 안 난다</b><p>오늘 가장<br>많이 가져가실 분</p></div></div><span class="brand">네오비 AI 강의실</span><span class="pg">2</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">1 왜 안 쓰게 될까</span><h2>블로그 한 편에<br>2~3시간씩 걸렸던 이유</h2><div class="s-cols3 s-why"><div class="s-box"><b>주제 고민</b><p>오늘은 또 뭘 쓰지?</p></div><div class="s-box"><b>자료 찾기</b><p>이 법, 아직 그대로인가?</p></div><div class="s-box"><b>글쓰기</b><p>첫 문장부터 막힘</p></div><div class="s-box"><b>사진</b><p>찍고, 고르고, 가리고</p></div><div class="s-box"><b>광고 규정</b><p>이렇게 써도 되나?</p></div><div class="s-box"><b>꾸미기</b><p>제목, 표, 맞춤법까지</p></div></div><span class="brand">네오비 AI 강의실</span><span class="pg">3</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">1 왜 안 쓰게 될까</span><h2>꾸준히 못 쓰는 이유, 세 가지</h2><table class="s-table"><tr><td>「뭘 쓰지?」</td><td>손님이 이번 주에 물어본 말을 쓰면 됩니다</td></tr><tr><td>「시간이 없다」</td><td>글쓰기·사진 넣기·저장은 클로드에게 맡깁니다</td></tr><tr><td>「써도 아무도 안 본다」</td><td>손님이 검색하는 질문에 답하는 글로 바꿉니다</td></tr></table><span class="brand">네오비 AI 강의실</span><span class="pg">4</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">2 검색이 바뀌었습니다</span><h2>올해 네이버 검색에서 있었던 일</h2><div class="s-search"><table class="s-table s-year"><tr><td>4월·6월</td><td>대화로 묻는 「AI탭」 출시 → 전체 사용자로 확대</td></tr><tr><td>5월 26일</td><td>AI 브리핑에 인용되는 글의 「5원칙」 공개</td></tr><tr><td>10월 15일</td><td>웹·블로그·카페·지식iN 검색 화면을 같은 모양으로 개편</td></tr><tr><td>10월 22일</td><td>이어서 궁금할 「관련질문」 칸이 따로 생김</td></tr><tr class="hot"><td>11월 5일</td><td><b>블로그·카페의 「경험 글」만 묶어 보여 주는 칸이 생김</b></td></tr></table><figure><img src="img/naver_search.png" alt="네이버에서 전입신고 언제까지를 검색한 화면"><figcaption>「전입신고 언제까지」 실제 검색 화면</figcaption></figure></div><span class="brand">네오비 AI 강의실</span><span class="pg">5</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">2 검색이 바뀌었습니다</span><h2>손님은 사무실에 오기 전에<br>네이버에 먼저 묻습니다</h2><div class="s-flow s-flow3"><div class="f-me"><i>손님</i>「전입신고 언제<br>해야 해요?」</div><div class="f-cl"><i>네이버 AI</i>답을 먼저<br>정리해 보여 줌</div><div class="f-pg"><i>출처</i>그 답에 쓰인<br>블로그 글</div></div><p class="s-big">1등만이 아니라 <span class="s-ac">답의 출처</span>가 되는 글</p><span class="brand">네오비 AI 강의실</span><span class="pg">6</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">2 검색이 바뀌었습니다</span><h2>네이버가 고르는 글의 다섯 가지 조건</h2><table class="s-table s-who"><tr class="hot"><td>① 직접 경험한 지식</td><td>내가 상담하며 겪은 이야기</td></tr><tr><td>② 일관된 주제</td><td>부동산, 손님 질문으로 꾸준히</td></tr><tr><td>③ 거짓 없는 진정성</td><td>지어내지 않고, 확인한 내용만</td></tr><tr><td>④ 읽기 쉬운 구조</td><td>질문형 제목, 요약, 표</td></tr><tr><td>⑤ 최신성 유지</td><td>법과 금액이 바뀌면 고쳐 쓰기</td></tr></table><span class="brand">네오비 AI 강의실</span><span class="pg">7</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">3 무엇을, 어떻게 쓸까</span><h2>키워드는 멀리 있지 않습니다<br>손님이 물어본 말입니다</h2><table class="s-table s-key"><tr class="th"><td>손님이 한 말</td><td>내 키워드</td></tr><tr><td>「주말에 이사하는데 전입신고 언제 해요?」</td><td>전입신고 확정일자</td></tr><tr><td>「보증금 못 받고 이사 가도 돼요?」</td><td>임차권등기</td></tr><tr><td>「2년 더 살 수 있죠?」</td><td>계약갱신청구권</td></tr></table><p class="s-big">손님 질문 하나가 <span class="s-ac">글 한 편</span>이 됩니다</p><span class="brand">네오비 AI 강의실</span><span class="pg">8</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">3 무엇을, 어떻게 쓸까</span><h2>키워드, AI가 블로거들이<br>하는 방식 그대로 골랐습니다</h2><table class="s-table s-who s-pick"><tr><td>① 후보 모으기</td><td>자동완성 · 연관검색어 · 이미 잘 된 글 주변 주제</td></tr><tr><td>② 검색량 확인</td><td>네이버 검색광고 키워드도구로 월 검색량 (PC/모바일)</td></tr><tr class="hot"><td>③ 경쟁 확인</td><td>블랙키위로 월 발행량, 상위 블로그가 작은지 큰지</td></tr></table><span class="brand">네오비 AI 강의실</span><span class="pg">9</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">3 무엇을, 어떻게 쓸까</span><h2>키워드만 채운 글은 이제 의미가 없습니다</h2><div class="s-cols2"><div class="s-box"><b>의미 없는 글</b><p>「전세 추천, 전세 매물, 전세 상담…」 <b class="in">키워드 반복</b><br>「최고의 서비스로 모십니다」 <b class="in">홍보만</b><br>「너무 좋았어요, 강추해요」 <b class="in">감상만</b></p></div><div class="s-box s-box-ac"><b>살아남는 글</b><p><b class="in">검색되는 글</b> 손님이 왜 찾는지에 맞춤<br><b class="in">읽히는 글</b> 끝까지 읽고 싶은 흐름<br><b class="in">도움 되는 글</b> 전문가의 실제 지식</p></div></div><p class="s-big">보는 것은 키워드 개수가 아니라 <span class="s-ac">질문에 답했는가</span></p><span class="brand">네오비 AI 강의실</span><span class="pg">10</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">3 무엇을, 어떻게 쓸까</span><h2>같은 주제, 어느 글을 끝까지 읽으시겠어요?</h2><div class="s-cols2"><div class="s-box"><b>A</b><p>「전입신고란 거주지를 옮긴 사람이 관할 기관에 신고하는 것을 말합니다. 오늘은 전입신고에 대해 알아보겠습니다.」</p></div><div class="s-box s-box-ac"><b>B</b><p>「토요일에 이사하신 손님이 월요일 아침 일찍 전화하셨습니다. 전입신고를 아직 못 했는데 괜찮냐고요.」</p></div></div><span class="brand">네오비 AI 강의실</span><span class="pg">11</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">3 무엇을, 어떻게 쓸까</span><h2>클릭은 제목이 만들고<br>문의는 본문이 만듭니다</h2><table class="s-table s-write"><tr><td>① 제목</td><td>손님이 원하는 답을 약속<br><i>「이사 당일 전입신고, 무엇부터 할까요?」</i></td></tr><tr><td>② 도입부</td><td>손님의 걱정 + 내가 답할 수 있는 근거<br><i>「토요일에 이사하는데 월요일에 해도 되나요?」 이번 주에 받은 전화입니다</i></td></tr><tr><td>③ 본문</td><td>약속한 답을 소제목으로 하나씩<br><i>순서 · 준비물 · 자주 하는 실수</i></td></tr><tr class="hot"><td>④ 내 경험</td><td>직접 찍은 사진, 손님과 상담한 이야기</td></tr></table><span class="brand">네오비 AI 강의실</span><span class="pg">12</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">3 무엇을, 어떻게 쓸까</span><h2>경험은 길게 안 써도 됩니다</h2><ol class="s-steps"><li><b>누가 물었나</b> · 「토요일에 이사한 신혼부부가」</li><li><b>뭐가 걱정이었나</b> · 「전입신고를 월요일에 해도 되는지」</li><li><b>나는 뭘 해 드렸나</b> · 「계약서 들고 같이 순서를 짚어 드렸다」</li></ol><p class="s-note">이름·동호수·전화번호는 빼고 씁니다. 없던 일을 지어내지 않습니다.</p><span class="brand">네오비 AI 강의실</span><span class="pg">13</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">4 매물 글은 조심</span><h2>블로그에 매물을 올리면 그것도 광고입니다</h2><table class="s-table s-law"><tr class="th"><td>위반행위</td><td>과태료</td></tr><tr><td>중개대상물이 <b>존재하지 않아서</b> 실제로 거래를 할 수 없는 표시·광고</td><td>500만원</td></tr><tr><td>존재하지만 실제로 <b>중개의 대상이 될 수 없는</b> 표시·광고</td><td>400만원</td></tr><tr><td>가격 등을 사실과 다르게 <b>거짓으로</b> 또는 <b>과장되게</b> 하는 표시·광고</td><td>300만원</td></tr><tr><td>중요한 사실을 <b>빠뜨리거나 은폐·축소</b>하여 소비자를 속이는 표시·광고</td><td>300만원</td></tr><tr><td>존재하지만 실제로 <b>중개할 의사가 없는</b> 표시·광고</td><td>250만원</td></tr><tr><td>중개사무소·중개대상물 <b>명시의무 위반</b></td><td>50만원</td></tr></table><span class="brand">네오비 AI 강의실</span><span class="pg">14</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">4 매물 글은 조심 · 국토교통부가 공개한 실제 광고</span><h2>이 한 줄이 문제가 됐습니다</h2><div class="s-cols3 s-case"><figure><img src="img/molit1.png" alt="즉시입주로 표시한 블로그 광고"><figcaption><b>「즉시입주」</b>실제로는 약 두 달 뒤 입주<span>부당한 표시·광고 (거짓·과장)<strong>과태료 300만원</strong></span></figcaption></figure><figure><img src="img/molit2.png" alt="관리비 0원으로 표시한 광고"><figcaption><b>「관리비 0원」</b>실제로는 월 5~6만원 부과<span>부당한 표시·광고 (거짓·과장)<strong>과태료 300만원</strong></span></figcaption></figure><figure><img src="img/molit3.png" alt="위반건축물 여부를 비워 둔 광고"><figcaption><b>「위반건축물 여부 -」</b>대장에는 위반건축물로 기재<span>명시의무 위반 (표시 누락)<strong>과태료 50만원</strong></span></figcaption></figure></div><span class="brand">네오비 AI 강의실</span><span class="pg">15</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">4 매물 글은 조심 · 재현 화면</span><h2>인스타·스레드에 올려도 똑같은 광고입니다</h2><div class="s-cols3 s-sns"><div class="post"><u>인스타그램</u><p>신축급 원룸 🏠<br><mark>융자금 없음</mark> 안심하세요!</p><em>등기부에 근저당권 설정</em><strong>→ 올리는 날 등기부로 확인</strong></div><div class="post"><u>스레드</u><p>이 가격 실화?<br><mark>가격은 연락 주세요</mark></p><em>거래예정금액 미표시</em><strong>→ 보증금·월세를 단일가격으로</strong></div><div class="post"><u>블로그</u><p>풀옵션 투룸 ✨<br><mark>냉장고·세탁기 완비</mark></p><em>실제로는 없는 옵션</em><strong>→ 현장에서 본 것만 쓰기</strong></div></div><span class="brand">네오비 AI 강의실</span><span class="pg">16</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">5 클로드와 나눠서</span><h2>이 많은 일, 매번 혼자 다 하실 건가요?</h2><div class="s-cols3 s-why"><div class="s-box"><b>자료 찾기</b></div><div class="s-box"><b>순서대로 글쓰기</b></div><div class="s-box"><b>제목·표 꾸미기</b></div><div class="s-box"><b>사진 넣기</b></div><div class="s-box"><b>광고 표현 점검</b></div><div class="s-box"><b>네이버에 저장</b></div></div><p class="s-big">이 여섯 가지를 <span class="s-ac">클로드에게 맡깁니다</span></p><span class="brand">네오비 AI 강의실</span><span class="pg">17</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">5 클로드와 나눠서</span><h2>똑같이 「블로그 글 써줘」라고 하면?</h2><div class="s-cols2 s-tool"><div class="s-box"><b>클로드 채팅</b><p>화면에 <b class="in">글만</b> 보여 줍니다</p><p class="todo">그다음은 전부 내가<br>복사 → 네이버 열기 → 붙여넣기<br>→ 사진 넣기 → 저장</p></div><div class="s-box s-box-ac"><b>클로드 코드</b><p>글을 쓰고, 사진을 넣고<br><b class="in">네이버에 임시저장까지</b> 합니다</p><p class="todo">나는<br>내 경험 넣기 → 확인 → 발행</p></div></div><p class="s-big">채팅은 <span class="s-ac">알려 주고</span>, 코드는 <span class="s-ac">해 줍니다</span></p><span class="brand">네오비 AI 강의실</span><span class="pg">18</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">5 클로드와 나눠서</span><h2>AI로 쓰면 불이익을 받나요?</h2><div class="s-cols2"><div class="s-box s-box-ac"><b>썼다고 무조건은 아닙니다</b><p>마지막에 사람이 검토하고<br>내 실제 경험을 담으면 됩니다</p></div><div class="s-box"><b>이렇게 하면 노출이 안 됩니다</b><p>자동화 프로그램으로 대량 등록<br>문장만 바꾼 글 무더기 발행<br>본문과 상관없는 키워드 끼워 넣기</p></div></div><p class="s-big">많이 올리는 도구가 아니라, <span class="s-ac">한 편을 덜 힘들게 쓰는 도구</span></p><span class="brand">네오비 AI 강의실</span><span class="pg">19</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">5 클로드와 나눠서</span><h2>올린 글이 검색에 안 나온다면?</h2><div class="s-cols2"><div class="s-box"><b>먼저 확인하기</b><p>글 제목을 그대로 네이버에 검색<br>「전체공개」·「검색허용」이 켜져 있는지<br>방금 올렸다면 며칠 기다려 보기</p></div><div class="s-box s-box-ac"><b>그래도 없으면 고쳐 쓰기</b><p>손님 질문에 <b class="in">첫 부분부터</b> 답했는가<br><b class="in">내 경험</b>이 들어 있는가<br>다른 글과 문장이 비슷하지 않은가</p></div></div><p class="s-big">비슷한 글을 또 올리기보다 <span class="s-ac">그 글부터 고칩니다</span></p><span class="brand">네오비 AI 강의실</span><span class="pg">20</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">5 클로드와 나눠서</span><h2>결과 정리도 클로드에게 맡깁니다</h2><table class="s-table s-who"><tr><td>얼마나 봤나</td><td>방문자 수와 조회수</td></tr><tr><td>뭘 검색하고 왔나</td><td>많이 들어온 검색어</td></tr><tr><td>몇 번째에 나오나</td><td>일주일 뒤 내 키워드로 다시 검색</td></tr><tr class="hot"><td>다음엔 뭘 쓸까</td><td>손님이 많이 찾은 질문으로 다음 글 한 편</td></tr></table><p class="s-big">클로드 코드는 <span class="s-ac">블로그 통계를 직접 읽어</span> 보고서로 정리합니다</p><span class="brand">네오비 AI 강의실</span><span class="pg">21</span></section></div>
+<div class="slv"><section class="sl "><span class="tag">5 클로드와 나눠서</span><h2>그래서, 다 자동으로 하지 않습니다</h2><div class="s-cols2"><div class="s-box"><b>맡기는 일</b><p>자료 정리 · 초안 · 제목 후보<br>사진 배치 · 금지 표현 점검<br>네이버 입력 · 임시저장</p></div><div class="s-box s-box-ac"><b>내가 하는 일</b><p>손님과 겪은 이야기<br>사실과 숫자 확인<br><b class="s-ac" style="display:inline">발행 버튼</b></p></div></div><p class="s-big">반복은 맡기고, <span class="s-ac">경험과 책임은 사람이</span></p><span class="brand">네오비 AI 강의실</span><span class="pg">22</span></section></div>
+<span class="fs-cnt"></span></div><p class="sub" style="margin-top:10px">발표 화면에서는 화살표 키(← →)로 넘기고, Esc로 나옵니다.</p></div></section>
+</div>
+</div>
+<section id="p-lectures">
+  <div class="card full lib-head">
+    <div class="eyebrow">LECTURE</div>
+    <h1>강의자료</h1>
+    <p class="sub">네오비 비즈아카데미 AI 강의 교안을 모았습니다. 들으신 강의를 눌러 보세요.</p>
+  </div>
+  <div class="full lib-grid" id="lecGrid"></div>
+</section>
+<section id="p-library">
+  <div class="card full lib-head">
+    <div class="eyebrow">RESOURCE LIBRARY</div>
+    <h1>무료 자료실</h1>
+    <p class="sub">네오비TV 유튜브 영상에서 소개한 자료를 모았습니다. 필요한 자료를 찾아 바로 받아 가세요.</p>
+  </div>
+  <div class="card full vid-box">
+    <div class="vid-title"><h2>네오비TV 영상</h2><span class="sub">영상에서 소개한 자료는 아래 자료 목록에 있습니다</span></div>
+    <div class="vid-search"><input id="vidQ" type="search" placeholder="제목이나 키워드로 찾기" aria-label="영상 검색"></div>
+    <div class="vid-row"><span class="vid-lab">도구</span><div class="chips" id="vidTools"></div></div>
+    <div class="vid-row"><span class="vid-lab">주제</span><div class="chips" id="vidTopics"></div></div>
+    <p class="vid-count"><b id="vidN">0</b>편</p>
+    <div class="vid-grid" id="vidGrid"></div>
+  </div>
+  <div class="full lib-sec"><h2>자료</h2></div>
+  <div class="card full">
+    <div class="lib-tools">
+      <input id="libQ" type="search" placeholder="자료명, 주제로 검색" aria-label="자료 검색">
+      <label class="sub" for="libType">채널</label>
+      <select id="libType"><option value="">전체 채널</option><option>자료</option><option>웹사이트</option><option>유튜브</option><option>인스타그램</option><option>노션</option></select>
+    </div>
+  </div>
+  <div class="full lib-meta"><span id="libCount"></span><span>업로드 최신순</span></div>
+  <div class="full lib-grid" id="libGrid"></div>
+</section>
+</main>
+
+<footer>© 2026 NEO-B BIZ ACADEMY · 네오비 비즈아카데미 · 자료 무단 배포 금지</footer>
+
+<script>
+var LEC=document.getElementById('lecture'), LIBP=document.getElementById('p-library'), LECS=document.getElementById('p-lectures');
+function navOn(id){document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}
+var first=true;
+function show(){
+  var id=(location.hash||'#lectures').slice(1);
+  var lib=id==='library';
+  var list=id==='lectures';
+  LEC.classList.toggle('on',!lib&&!list);LIBP.classList.toggle('on',lib);LECS.classList.toggle('on',list);
+  document.body.classList.toggle('in-lec',!lib&&!list);
+  if(list){navOn('lectures');window.scrollTo(0,0);first=false;return}
+  navOn('lectures');
+  if(lib){navOn('library');window.scrollTo(0,0);return}
+  var el=document.getElementById(id);
+  if(el){el.scrollIntoView({behavior:first?'instant':'smooth'})}else{window.scrollTo(0,0)}first=false;
+  if(window.fitSlides)setTimeout(fitSlides,0);
+}
+window.addEventListener('hashchange',show);show();
+window.addEventListener('load',function(){var h=location.hash.slice(1);var el=h&&h!=='library'&&document.getElementById(h);if(el)el.scrollIntoView({behavior:'instant'})});
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.previousElementSibling.textContent;
+    function ok(){b.textContent='복사됨 ✓';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1600)}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()})}else{fallback(t);ok()}
+  });
+});
+function fallback(t){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}
+var bb=document.getElementById('bigbtn');
+try{if(localStorage.getItem('big')==='1')document.body.classList.add('big')}catch(e){}
+bb.addEventListener('click',function(){var on=document.body.classList.toggle('big');try{localStorage.setItem('big',on?'1':'0')}catch(e){}});
+</script>
+<script>
+(function(){
+  var box=document.getElementById('theorySlides'), sl=[].slice.call(box.querySelectorAll('.slv')), cur=0;
+  var cnt=box.querySelector('.fs-cnt');
+  window.fitSlides=function(){sl.forEach(function(v){var s=v.clientWidth/1600;v.firstElementChild.style.transform='scale('+s+')'})};
+  function go(n){cur=Math.max(0,Math.min(sl.length-1,n));sl.forEach(function(v,k){v.classList.toggle('cur',k===cur)});
+    cnt.textContent=(cur+1)+' / '+sl.length;setTimeout(fitSlides,0)}
+  function present(n){go(n);if(box.requestFullscreen)box.requestFullscreen()}
+  sl.forEach(function(v,k){v.addEventListener('click',function(){if(!document.fullscreenElement)present(k)})});
+  document.getElementById('fsBtn').addEventListener('click',function(){present(0)});
+  document.addEventListener('keydown',function(e){
+    if(document.fullscreenElement===box){
+      if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();go(cur+1)}
+      else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();go(cur-1)}
+    }else if((e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA/.test((e.target.tagName||''))){
+      var r=document.getElementById('theory').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)present(cur)}
+  });
+  document.addEventListener('fullscreenchange',function(){setTimeout(fitSlides,0)});
+  new ResizeObserver(fitSlides).observe(box);fitSlides();
+})();
+</script>
+<script>
+// 강의자료 카드: 강의가 생기면 여기에 한 줄 추가합니다. url 은 #theory(이 페이지 슬라이드) 또는 새 교안 주소.
+var LECTURES=[
+  {t:'블로그 글쓰기 자동화, 이제 한 줄이면 충분합니다!',cat:'무료특강 · 김혜경 팀장',types:['강의교안'],date:'2026.12.28',
+   url:'#theory',desc:'이야기 슬라이드 22장'}
+];
+(function(){
+  var ICON='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg>';
+  document.getElementById('lecGrid').innerHTML=LECTURES.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).map(function(r){
+    return '<article class="res"><div class="cover">'+ICON+'<b>'+r.t+'</b><small>NEO-B · LECTURE</small></div><div class="body"><div class="tags">'
+      +r.types.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><div class="cat">'+r.cat+'</div><h3>'+r.t+'</h3><p class="sub" style="margin:0;font-size:.88em">'+r.desc
+      +'</p><div class="date">강의 '+r.date+'</div><a class="btn btn-pri" href="'+r.url+'">강의 보기</a></div></article>'}).join('');
+})();
+// 자료실: 맨 위 영상과 자료 목록은 여기만 고치면 됩니다.
+var LIB=[
+  {t:'공인중개사 AI 직원 업무 설명서 (CLAUDE.md)',cat:'클로드 코드',types:['자료'],date:'2026.12.22',
+   url:'res/claude-md-broker.html',desc:'클로드 코드 1편 · 복사해서 붙여 넣으면 설치 끝'}
+];
+(function(){
+  var ICON='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+  var grid=document.getElementById('libGrid');
+  document.getElementById('libQ').oninput=draw;document.getElementById('libType').onchange=draw;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function draw(){
+    var q=document.getElementById('libQ').value.trim(), ty=document.getElementById('libType').value;
+    var list=LIB.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(r){
+      return (!ty||r.types.indexOf(ty)>=0)&&(!q||(r.t+' '+r.cat+' '+(r.desc||'')).indexOf(q)>=0)});
+    document.getElementById('libCount').innerHTML='전체 '+LIB.length+'개 중 <b>'+list.length+'개</b> 자료';
+    grid.innerHTML=list.length?list.map(function(r){
+      var cover=r.yt?'<div class="cover has-img"><img src="https://i.ytimg.com/vi/'+r.yt+'/hqdefault.jpg" alt="" loading="lazy"></div>'
+        :'<div class="cover">'+ICON+'<b>'+esc(r.t)+'</b><small>NEO-B · FREE RESOURCE</small></div>';
+      var ext=/^https?:/.test(r.url), dl=r.dl?' download="'+esc(r.dl)+'"':'';
+      return '<article class="res">'+cover+'<div class="body"><div class="tags">'+r.types.map(function(t){return '<span>'+t+'</span>'}).join('')
+        +(r.attach?'<span>첨부 '+r.attach+'</span>':'')+'</div><div class="cat">'+esc(r.cat)+'</div><h3>'+esc(r.t)+'</h3>'
+        +(r.desc?'<p class="sub" style="margin:0;font-size:.88em">'+esc(r.desc)+'</p>':'')
+        +'<div class="date">업로드 '+r.date+'</div><a class="btn btn-pri" href="'+esc(r.url)+'"'+dl+(ext?' target="_blank" rel="noopener"':'')+'>자료 보기</a></div></article>'}).join('')
+      :'<p class="lib-empty">찾는 자료가 없습니다.</p>';
+  }
+  draw();
+})();
+</script>
+
+<script>
+// 네오비TV 영상 목록: 영상이 생기면 아래 VIDEOS 에 넣습니다.
+// 예) {id:'영상ID', t:'제목', tools:['Claude'], topics:['자동화'], date:'2027.01.05'}
+var VID_TOOLS=['Claude Code','Claude'];
+var VID_TOPICS=['스킬','자동화','프롬프트'];
+var VIDEOS=[];
+(function(){
+  var tool='', topic='';
+  function cnt(key,v){return VIDEOS.filter(function(x){return x[key].indexOf(v)>=0}).length}
+  function chips(el,list,key,cur){
+    el.innerHTML=['전체'].concat(list).map(function(v,i){var c=i?cnt(key,v):VIDEOS.length;
+      return '<button type="button" data-v="'+(i?v:'')+'" class="'+((i?v:'')===cur?'on':'')+'">'+v+(c?'<i>'+c+'</i>':'')+'</button>'}).join('')}
+  var T=document.getElementById('vidTools'), P=document.getElementById('vidTopics');
+  T.onclick=function(e){var b=e.target.closest('button');if(b){tool=b.dataset.v;draw()}};
+  P.onclick=function(e){var b=e.target.closest('button');if(b){topic=b.dataset.v;draw()}};
+  document.getElementById('vidQ').oninput=draw;
+  function draw(){
+    chips(T,VID_TOOLS,'tools',tool);chips(P,VID_TOPICS,'topics',topic);
+    var q=document.getElementById('vidQ').value.trim();
+    var list=VIDEOS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(v){
+      return (!tool||v.tools.indexOf(tool)>=0)&&(!topic||v.topics.indexOf(topic)>=0)&&(!q||(v.t+' '+v.tools.join(' ')+' '+v.topics.join(' ')).indexOf(q)>=0)});
+    document.getElementById('vidN').textContent=list.length;
+    document.getElementById('vidGrid').innerHTML=list.length?list.map(function(v){
+      return '<a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"></div><h3>'+v.t+'</h3><span class="sub" style="font-size:.85em">'+v.date+'</span></a>'}).join('')
+      :(VIDEOS.length?'<p class="vid-empty">조건에 맞는 영상이 없습니다.</p>':'');
+  }
+  draw();
+})();
+</script>
+</body></html>
